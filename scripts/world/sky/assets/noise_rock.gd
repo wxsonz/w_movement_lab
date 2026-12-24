@@ -13,7 +13,7 @@ static func rim_r(size: Vector2, rim: Dictionary, a: float) -> float:
 	if rim.is_empty():
 		return r
 	var w := 1.0
-	for k in rim.get("keep", []):
+	for k: Variant in rim.get("keep", []):
 		w = minf(w, smoothstep(0.30, 0.60, absf(angle_difference(a, float(k)))))
 	return r + w * (float(rim.get("amp", 0.0)) * pow(_wave(rim.get("waves", []), a), 2.0)
 			+ float(rim.get("jag_m", 0.0)) * _wave(rim.get("jag", []), a))

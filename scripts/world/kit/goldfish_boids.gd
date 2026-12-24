@@ -24,11 +24,6 @@ const BURST_SPEED := 6.60
 const MAX_PITCH_SIN := 0.5736
 const MAX_TURN_RATE := 3.80
 
-const PAD_MIN_X := -175.0
-const PAD_MAX_X := -65.0
-const PAD_MIN_Z := 95.0
-const PAD_MAX_Z := 145.0
-
 var total_fish_count: int = 0
 var school_count: int = 0
 
@@ -62,7 +57,6 @@ class SchoolData:
 	var n_ali: PackedInt32Array = PackedInt32Array()
 	var n_coh: PackedInt32Array = PackedInt32Array()
 	var mmi: MultiMeshInstance3D
-	var interest: Interest
 	var leader_t: float = 0.0
 	var orbit_rate: float = 0.075
 	var min_y: float = 1.4
@@ -94,8 +88,6 @@ func add_school(
 	school_name: String,
 	waypoints: Array[Vector3],
 	count: int = 28,
-	interest_level: Interest.Level = Interest.Level.MID,
-	reach: float = 20.0,
 	seed_val: int = 7
 ) -> void:
 	_ensure_resources()
@@ -194,19 +186,6 @@ func add_school(
 	add_child(mmi)
 	s.mmi = mmi
 
-	if _is_school_pad_safe(s.waypoints, reach):
-		var it := Interest.new()
-		var lvl_prefix := "High" if interest_level == Interest.Level.HIGH else ("Mid" if interest_level == Interest.Level.MID else "Low")
-		it.name = "%s_Goldfish_%s" % [lvl_prefix, school_name]
-		it.level = interest_level
-		it.reach = reach
-		add_child(it, true)
-		if it.is_inside_tree():
-			it.global_position = s.centroid
-		else:
-			it.position = s.centroid
-		s.interest = it
-
 	_pack_school_buffer(s)
 	_schools.append(s)
 	school_count = _schools.size()
@@ -234,14 +213,13 @@ func _process(delta: float) -> void:
 		_has_prev_pl = true
 
 	var cyl_n := _avoid_cyls.size()
-	var smooth_k := 1.0 - exp(-dt * 3.5)
 	_frame_tick += 1
 
 	for s_idx in range(_schools.size()):
-		_school_tick(s_idx, dt, has_player, pl_torso, pl_speed, cyl_n, smooth_k)
+		_school_tick(s_idx, dt, has_player, pl_torso, pl_speed, cyl_n)
 
 
-func _school_tick(s_idx: int, dt: float, has_player: bool, pl_torso: Vector3, pl_speed: float, cyl_n: int, smooth_k: float) -> void:
+func _school_tick(s_idx: int, dt: float, has_player: bool, pl_torso: Vector3, pl_speed: float, cyl_n: int) -> void:
 	var pf := SchoolFrame.new()
 	pf.cyl_n = cyl_n
 	pf.dt = dt
@@ -249,7 +227,6 @@ func _school_tick(s_idx: int, dt: float, has_player: bool, pl_torso: Vector3, pl
 	pf.pl_speed = pl_speed
 	pf.pl_torso = pl_torso
 	pf.s_idx = s_idx
-	pf.smooth_k = smooth_k
 	pf.s = _schools[pf.s_idx]
 	pf.s.leader_t = fposmod(pf.s.leader_t + pf.s.orbit_rate * pf.dt, 1.0)
 	pf.n = pf.s.count
@@ -269,7 +246,6 @@ func _school_tick(s_idx: int, dt: float, has_player: bool, pl_torso: Vector3, pl
 
 	_school_flock(pf)
 	_school_fish(pf)
-	_school_interest(pf)
 
 
 func _school_flock(pf: SchoolFrame) -> void:
@@ -523,14 +499,6 @@ func _fish_pack(ff: FishFrame) -> void:
 	ff.pf.buf[o + 15] = ff.pf.glows[ff.i]
 
 
-func _school_interest(pf: SchoolFrame) -> void:
-	if pf.s.interest != null and is_instance_valid(pf.s.interest):
-		if pf.s.interest.is_inside_tree():
-			pf.s.interest.global_position = pf.s.interest.global_position.lerp(pf.s.centroid, pf.smooth_k)
-		else:
-			pf.s.interest.position = pf.s.interest.position.lerp(pf.s.centroid, pf.smooth_k)
-
-
 func _pack_school_buffer(s: SchoolData) -> void:
 	var n := s.count
 	var buf := s.buf
@@ -623,16 +591,6 @@ func _sample_orbit(wps: PackedVector3Array, t_norm: float) -> Vector3:
 		+ (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * f2
 		+ (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * f3
 	)
-
-
-func _is_school_pad_safe(wps: PackedVector3Array, reach: float) -> bool:
-	var min_clear := maxf(50.0, reach)
-	for wp in wps:
-		var dx := maxf(0.0, maxf(PAD_MIN_X - wp.x, wp.x - PAD_MAX_X))
-		var dz := maxf(0.0, maxf(PAD_MIN_Z - wp.z, wp.z - PAD_MAX_Z))
-		if sqrt(dx * dx + dz * dz) < min_clear:
-			return false
-	return true
 
 
 func _ensure_resources() -> void:
@@ -772,7 +730,7 @@ func _fin_v(pos: Vector3, nrm: Vector3, fin_mask: float, uv_y: float, vert_billo
 
 
 func _emit_tri(st: SurfaceTool, a: Array, b: Array, c: Array) -> void:
-	for v in [a, b, c]:
+	for v: Array in [a, b, c]:
 		st.set_normal(v[1])
 		st.set_uv(v[2])
 		st.set_color(v[3])

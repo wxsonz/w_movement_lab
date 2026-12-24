@@ -29,11 +29,10 @@ void vertex() {
 	vec3 off = flora_wind_offset(vec3(base.x, wp.y, base.z), VERTEX.y, h * 0.035, INSTANCE_CUSTOM.y * 6.2832, 0.0);
 	VERTEX += (inverse(MODEL_MATRIX) * vec4(off, 0.0)).xyz;
 	v_wpos = wp + off;
-	POSITION = sky_ps2_snap_clip(PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0), sky_ps2_snap, VIEWPORT_SIZE);
 }
 
 void fragment() {
-	SEE_HER_TREE
+	SEE_HER
 	float m = v_y * v_h;
 	float u = v_y;
 	float stretch = 0.75 + 0.55 * sin(clamp(u * 1.6, 0.0, 1.0) * 3.14159);

@@ -1,5 +1,3 @@
-global uniform float sky_ps2_snap;
-
 uniform vec3 shade_tint : source_color = vec3(0.42, 0.47, 0.62);
 uniform vec3 rim_color : source_color = vec3(0.55, 0.75, 1.0);
 uniform float rim_amount : hint_range(0.0, 1.0) = 0.22;

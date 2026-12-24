@@ -8,7 +8,7 @@ const WALL_STYLE_MAT := {
 }
 
 var data: Dictionary = {}
-var stats := {"pieces": 0, "fallback": 0, "extras": 0, "lights": 0, "interests": 0}
+var stats := {"pieces": 0, "fallback": 0, "extras": 0, "lights": 0}
 var calm_points: Array[Vector3] = []
 
 
@@ -16,17 +16,17 @@ func load_course(path := COURSE_PATH) -> bool:
 	var txt := FileAccess.get_file_as_string(path)
 	var parsed: Variant = JSON.parse_string(txt)
 	if typeof(parsed) != TYPE_DICTIONARY:
-		push_error("SkyCourse: cannot read %s (run tools/sky/make_course.py)" % path)
+		push_error("SkyCourse: cannot read %s" % path)
 		return false
 	data = parsed
 	return true
 
 
-func build(root: Node3D, interests: Node3D) -> void:
+func build(root: Node3D) -> void:
 	for p: Dictionary in data.get("pieces", []):
 		if p["kind"] == "spawn":
 			continue
-		_piece(root, interests, p)
+		_piece(root, p)
 	for e: Dictionary in data.get("extras", []):
 		_extra(root, e)
 
@@ -38,7 +38,7 @@ func guide_waypoints() -> Array[Vector3]:
 	return out
 
 
-func _piece(root: Node3D, interests: Node3D, p: Dictionary) -> void:
+func _piece(root: Node3D, p: Dictionary) -> void:
 	var top := _v3(p["top"])
 	var size := Vector2(p["size"][0], p["size"][1])
 	var rot: float = p["rot_y"]
@@ -74,7 +74,7 @@ func _piece(root: Node3D, interests: Node3D, p: Dictionary) -> void:
 	stats["pieces"] += 1
 	_props(root, p, top, rot)
 	if p.has("calm"):
-		_calm(root, interests, p, top, size, rot)
+		_calm(root, p, top, size, rot)
 
 
 func _props(root: Node3D, p: Dictionary, top: Vector3, rot: float) -> void:
@@ -116,7 +116,7 @@ func _grey_box(top: Vector3, size: Vector2, rot: float, depth: float) -> Node3D:
 	return body
 
 
-func _calm(root: Node3D, interests: Node3D, p: Dictionary, top: Vector3, size: Vector2, rot: float) -> void:
+func _calm(root: Node3D, p: Dictionary, top: Vector3, size: Vector2, rot: float) -> void:
 	calm_points.append(top)
 	var basis := Basis(Vector3.UP, rot)
 	var back := basis * Vector3(size.x * 0.33, 0, 0)
@@ -155,14 +155,6 @@ func _calm(root: Node3D, interests: Node3D, p: Dictionary, top: Vector3, size: V
 	l.position = top + back + Vector3(0, 2.2, 0)
 	root.add_child(l)
 	stats["lights"] += 1
-	var it := Interest.new()
-	var crown: bool = p["kind"] == "crown"
-	it.level = Interest.Level.HIGH if crown else Interest.Level.MID
-	it.reach = 30.0 if crown else 16.0
-	it.name = ("High_" if crown else "Mid_") + str(p["calm"]).replace(" ", "")
-	interests.add_child(it, true)
-	it.global_position = top + back + Vector3(0, 1.6, 0)
-	stats["interests"] += 1
 
 
 var _landmark := ""

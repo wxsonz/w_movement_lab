@@ -7,6 +7,10 @@ config/description="Anime character movement made entirely by code, no animation
 run/main_scene="res://scenes/sky_course.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
+[debug]
+
+gdscript/warnings/untyped_declaration=2
+
 [display]
 
 window/size/viewport_width=1600
@@ -32,21 +36,9 @@ see_her={
 }
 see_lens={
 "type": "vec4",
-"value": Vector4(0, 0, 0, 1.6)
-}
-see_wide={
-"type": "vec4",
-"value": Vector4(0, 1.6, 1, 0.8)
-}
-gale={
-"type": "vec4",
-"value": Vector4(0, 0, 0, 0)
+"value": Vector4(0, 0, 0, 1.3)
 }
 map_wind={
 "type": "vec4",
 "value": Vector4(0.8, 0.6, 1, 1)
-}
-sky_ps2_snap={
-"type": "float",
-"value": 0.0
 }

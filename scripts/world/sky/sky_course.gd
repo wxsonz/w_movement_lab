@@ -28,13 +28,11 @@ func _ready() -> void:
 		SkyMaterials.set_moon_dir(_sun.global_basis.z.normalized())
 
 	if course.load_course():
-		course.build(root, $Interests as Node3D)
+		course.build(root)
 	_build_decor(root)
 	_build_horizon(root)
 	_setup_life(root)
-	if ClassDB.class_exists(&"SkyFlora") or ResourceLoader.exists("res://scripts/world/sky/flora/sky_flora.gd"):
-		var flora: Script = load("res://scripts/world/sky/flora/sky_flora.gd")
-		flora.call("dress", root, course.data)
+	SkyFlora.dress(root, course.data)
 	water = WaterContact.new(self, RunnerDoor.new(_player), TideflatWater.water_y, TideflatWater.water_depth)
 	print("SkyCourse: %s" % str(course.stats))
 
@@ -118,13 +116,13 @@ func _setup_life(root: Node3D) -> void:
 		fish.bind_player(_player)
 	var guide := course.guide_waypoints()
 	if guide.size() >= 3:
-		fish.add_school("Guide", guide, 34, Interest.Level.MID, 18.0, seed_value + 1)
+		fish.add_school("Guide", guide, 34, seed_value + 1)
 	var c: Array = course.data.get("centre", [0.0, -135.0])
 	var ring: Array[Vector3] = []
 	for i in 8:
 		var a := TAU * i / 8.0
 		ring.append(Vector3(c[0] + cos(a) * 18.0, 31.0 + sin(a * 2.0) * 2.0, c[1] + sin(a) * 18.0))
-	fish.add_school("Crown", ring, 30, Interest.Level.MID, 20.0, seed_value + 2)
+	fish.add_school("Crown", ring, 30, seed_value + 2)
 
 	var bubbles := BUBBLES_SCRIPT.new()
 	bubbles.name = "FloatingBubbles"

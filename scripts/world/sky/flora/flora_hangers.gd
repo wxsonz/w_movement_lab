@@ -159,7 +159,7 @@ static func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector
 		t0: float, t1: float) -> void:
 	var ps := [a, b, c, d]
 	var ws := [t0, t0, t1, t1]
-	for idx in [0, 1, 2, 0, 2, 3]:
+	for idx: int in [0, 1, 2, 0, 2, 3]:
 		st.set_normal(n)
 		st.set_color(col)
 		st.set_uv(Vector2(0.0, ws[idx]))

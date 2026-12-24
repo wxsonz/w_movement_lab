@@ -27,11 +27,10 @@ void vertex() {
 	v_wpos = wp + off;
 	vec3 wn = normalize(mix((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz, vec3(0.0, 1.0, 0.0), up_normal));
 	NORMAL = normalize((inverse(MODEL_MATRIX) * vec4(wn, 0.0)).xyz);
-	POSITION = sky_ps2_snap_clip(PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0), sky_ps2_snap, VIEWPORT_SIZE);
 }
 
 void fragment() {
-	SEE_HER_SMALL
+	SEE_HER
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}

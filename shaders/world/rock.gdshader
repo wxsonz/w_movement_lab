@@ -57,7 +57,6 @@ void vertex() {
 	v_lpos = VERTEX;
 	v_lnorm = NORMAL;
 	v_origin_y = MODEL_MATRIX[3].y;
-	POSITION = sky_ps2_snap_clip(PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0), sky_ps2_snap, VIEWPORT_SIZE);
 }
 
 void fragment() {

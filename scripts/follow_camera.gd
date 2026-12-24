@@ -1,6 +1,6 @@
 class_name FollowCamera
 extends Node3D
-## Behind her, turned by the mouse or the right stick. Walls bring it nearer.
+## Behind her, turned by the mouse or the right stick. Walls bring it nearer, and what still hides her opens up.
 
 @export var target_path: NodePath
 @export var away := 4.2           ## m
@@ -69,6 +69,8 @@ func _process(dt: float) -> void:
 	var free := away * get_world_3d().direct_space_state.cast_motion(ask)[0]
 	_arm = free if free < _arm else lerpf(_arm, free, 1.0 - exp(-5.0 * dt))
 	_lens.global_transform = Transform3D(Basis(Vector3.UP, _turn) * Basis(Vector3.RIGHT, _tilt) * Basis(Vector3.BACK, _roll), eye + back * _arm)
+	RenderingServer.global_shader_parameter_set("see_her", Vector4(her.x, her.y, her.z, 1.0))
+	RenderingServer.global_shader_parameter_set("see_lens", Vector4(_lens.global_position.x, _lens.global_position.y, _lens.global_position.z, 1.3))
 	_lens.fov = lerpf(_lens.fov, 52.0 + clampf(_her.velocity.length() - 5.0, 0.0, 6.0) + _wide, 1.0 - exp(-9.0 * dt))
 
 

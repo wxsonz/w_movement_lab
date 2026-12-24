@@ -143,15 +143,3 @@ float sky_runes(vec2 p, float density, float stroke) {
 	float w = max(stroke, fw * 0.8);
 	return (1.0 - smoothstep(w * 0.5, w, d)) * (1.0 - smoothstep(0.08, 0.25, fw));
 }
-
-vec4 sky_ps2_snap_clip(vec4 clip, float snap_rows, vec2 viewport_size) {
-	if (snap_rows <= 0.5 || clip.w <= 1e-4) {
-		return clip;
-	}
-	float aspect = viewport_size.x / max(viewport_size.y, 1.0);
-	vec2 grid = vec2(snap_rows * aspect, snap_rows) * 0.5;
-	vec2 ndc = clip.xy / clip.w;
-	ndc = floor(ndc * grid + 0.5) / grid;
-	clip.xy = ndc * clip.w;
-	return clip;
-}

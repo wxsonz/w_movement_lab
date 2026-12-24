@@ -117,7 +117,7 @@ func off_legs(p: Vector3, out: Vector3) -> Vector3:
 
 ## A point of her hair, moved off her shoulders and her chest.
 func off_shoulders(p: Vector3) -> Vector3:
-	for i in [0, 2]:
+	for i: int in [0, 2]:
 		p = _off_limb(p, _arms[i], _arms[i + 1], 0.055 * size, 0.035 * size)
 	return _off_ball(p, _chest, 0.085 * size)
 

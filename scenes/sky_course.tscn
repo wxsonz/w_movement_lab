@@ -70,8 +70,6 @@ shape = SubResource("Ground_shape")
 
 [node name="Obstacles" type="Node3D" parent="."]
 
-[node name="Interests" type="Node3D" parent="."]
-
 [node name="Player" type="CharacterBody3D" parent="."]
 script = ExtResource("2_player")
 

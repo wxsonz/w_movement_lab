@@ -4,8 +4,6 @@ render_mode diffuse_lambert;
 #include "res://shaders/include/sky_noise.gdshaderinc"
 #include "res://shaders/world/reflect.gdshaderinc"
 
-global uniform float sky_ps2_snap;
-
 uniform vec3 sand_lit : source_color = vec3(0.24, 0.30, 0.35);
 uniform vec3 sand_dark : source_color = vec3(0.16, 0.21, 0.27);
 uniform vec3 stone_col : source_color = vec3(0.21, 0.25, 0.34);
@@ -42,7 +40,6 @@ varying vec3 v_refl;
 
 void vertex() {
 	v_wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	POSITION = sky_ps2_snap_clip(PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0), sky_ps2_snap, VIEWPORT_SIZE);
 }
 
 vec2 drop_rings(vec2 p, float t) {

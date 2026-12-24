@@ -22,6 +22,5 @@ var positions: PackedVector3Array
 var s: GoldfishSwarm.SchoolData
 var s_idx: int
 var scales: PackedFloat32Array
-var smooth_k: float
 var velocities: PackedVector3Array
 var wps: PackedVector3Array

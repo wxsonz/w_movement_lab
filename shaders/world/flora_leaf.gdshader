@@ -36,11 +36,10 @@ void vertex() {
 	}
 	VERTEX += (inverse(MODEL_MATRIX) * vec4(off, 0.0)).xyz;
 	v_wpos = wp + off;
-	POSITION = sky_ps2_snap_clip(PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0), sky_ps2_snap, VIEWPORT_SIZE);
 }
 
 void fragment() {
-	SEE_HER_TREE
+	SEE_HER
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}

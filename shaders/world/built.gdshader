@@ -35,7 +35,6 @@ void vertex() {
 	v_wnorm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	v_lpos = VERTEX;
 	v_lnorm = NORMAL;
-	POSITION = sky_ps2_snap_clip(PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0), sky_ps2_snap, VIEWPORT_SIZE);
 }
 
 vec2 face_uv(vec3 p, vec3 n) {

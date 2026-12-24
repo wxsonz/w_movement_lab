@@ -185,7 +185,7 @@ static func _blob_core(st: SurfaceTool, c: Vector3, r: float, centre: Vector3) -
 	for i in rings:
 		for s in segs:
 			var quad := [pts[i][s], pts[i + 1][s], pts[i + 1][s + 1], pts[i][s + 1]]
-			for idx in [0, 2, 1, 0, 3, 2]:
+			for idx: int in [0, 2, 1, 0, 3, 2]:
 				var d: Vector3 = quad[idx]
 				var p := c + d * r
 				if p.y < 0.0:

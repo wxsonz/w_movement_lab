@@ -22,7 +22,6 @@ void vertex() {
 	v_wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_wnorm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	v_lpos = VERTEX;
-	POSITION = sky_ps2_snap_clip(PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0), sky_ps2_snap, VIEWPORT_SIZE);
 }
 
 void fragment() {
