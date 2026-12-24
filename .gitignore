@@ -1,0 +1,6 @@
+.godot/
+*.blend
+*.blend1
+tuning/
+.claude/
+*.log

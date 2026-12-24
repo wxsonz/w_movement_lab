@@ -1,0 +1,622 @@
+{
+ "hides": [
+  1,
+  3,
+  4,
+  7
+ ],
+ "materials": {
+  "MAT_Skin.002": {
+   "type": "toon",
+   "shade": [
+    0.8388,
+    0.5711,
+    0.4125
+   ],
+   "lit": [
+    0.9301,
+    0.7758,
+    0.5972
+   ],
+   "shade_lift": 0.18
+  },
+  "OUT_Skin.002": {
+   "type": "outline",
+   "color": [
+    0.1878,
+    0.0742,
+    0.0452
+   ],
+   "screen_px": 2.0,
+   "shell": 0.0
+  },
+  "MAT_Clawd_Body": {
+   "type": "toon",
+   "shade": [
+    0.4621,
+    0.1195,
+    0.0529
+   ],
+   "lit": [
+    0.6584,
+    0.1912,
+    0.0931
+   ],
+   "shade_lift": 0.18
+  },
+  "MAT_Clawd_Eye": {
+   "type": "toon",
+   "shade": [
+    0.0242,
+    0.008,
+    0.0052
+   ],
+   "lit": [
+    0.0242,
+    0.008,
+    0.0052
+   ],
+   "shade_lift": 0.18
+  },
+  "OUT_Clawd": {
+   "type": "outline",
+   "color": [
+    0.1413,
+    0.0319,
+    0.0137
+   ],
+   "screen_px": 2.0,
+   "shell": 0.0
+  },
+  "MAT_Skin.001": {
+   "type": "toon",
+   "shade": [
+    0.8388,
+    0.5711,
+    0.4125
+   ],
+   "lit": [
+    0.9301,
+    0.7758,
+    0.5972
+   ],
+   "shade_lift": 0.18
+  },
+  "OUT_Skin.001": {
+   "type": "outline",
+   "color": [
+    0.1878,
+    0.0742,
+    0.0452
+   ],
+   "screen_px": 2.0,
+   "shell": 0.0
+  },
+  "MAT_Eye_Sclera": {
+   "type": "sclera",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "white_color": [
+    0.9911,
+    0.9647,
+    0.9387
+   ],
+   "lid_shadow_color": [
+    0.5776,
+    0.5271,
+    0.7011
+   ],
+   "lid_shadow": 0.36
+  },
+  "MAT_Eye_Iris": {
+   "type": "iris",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "top_color": [
+    0.1559,
+    0.0331,
+    0.0086
+   ],
+   "mid_color": [
+    0.6724,
+    0.1946,
+    0.016
+   ],
+   "bottom_color": [
+    1.0,
+    0.6867,
+    0.0999
+   ],
+   "ring_color": [
+    0.0467,
+    0.011,
+    0.0048
+   ],
+   "ring_width": 0.14,
+   "pupil_color": [
+    0.0319,
+    0.008,
+    0.004
+   ],
+   "pupil_size": [
+    0.24,
+    0.28
+   ],
+   "lid_shadow": 0.3
+  },
+  "MAT_Eye_Highlight": {
+   "type": "flat",
+   "color": [
+    1.0,
+    0.9823,
+    0.9387
+   ]
+  },
+  "MAT_Eye_Lash": {
+   "type": "flat",
+   "color": [
+    0.0262,
+    0.0097,
+    0.0065
+   ]
+  },
+  "MAT_Eye_Crease": {
+   "type": "flat",
+   "color": [
+    0.2623,
+    0.1022,
+    0.063
+   ]
+  },
+  "MAT_Eye_Brow": {
+   "type": "flat",
+   "color": [
+    0.107,
+    0.0409,
+    0.016
+   ]
+  },
+  "MAT_Face_Mouth": {
+   "type": "flat",
+   "color": [
+    0.0742,
+    0.0232,
+    0.013
+   ]
+  },
+  "MAT_Face_Blush": {
+   "type": "flat",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "texture": "textures/tex_blush_soft.png",
+   "alpha": "blend"
+  },
+  "MAT_Eye_LowerLash": {
+   "type": "flat",
+   "color": [
+    0.162,
+    0.0648,
+    0.0437
+   ]
+  },
+  "MAT_Face_LipTick": {
+   "type": "flat",
+   "color": [
+    0.6038,
+    0.2384,
+    0.1779
+   ]
+  },
+  "MAT_Face_NoseHi": {
+   "type": "flat",
+   "color": [
+    1.0,
+    0.9301,
+    0.8714
+   ]
+  },
+  "MAT_Glasses_Gold": {
+   "type": "toon",
+   "shade": [
+    0.4072,
+    0.1981,
+    0.0194
+   ],
+   "lit": [
+    0.7454,
+    0.4678,
+    0.0931
+   ],
+   "shade_lift": 0.18
+  },
+  "MAT_Glasses_Pad": {
+   "type": "toon",
+   "shade": [
+    0.5711,
+    0.4342,
+    0.2542
+   ],
+   "lit": [
+    0.9047,
+    0.7991,
+    0.6172
+   ],
+   "shade_lift": 0.18
+  },
+  "MAT_Glasses_Tip": {
+   "type": "toon",
+   "shade": [
+    0.0545,
+    0.0185,
+    0.007
+   ],
+   "lit": [
+    0.162,
+    0.0578,
+    0.0194
+   ],
+   "shade_lift": 0.18
+  },
+  "OUT_Glasses": {
+   "type": "outline",
+   "color": [
+    0.1714,
+    0.0865,
+    0.0103
+   ],
+   "screen_px": 2.0,
+   "shell": 0.0
+  },
+  "MAT_Hair": {
+   "type": "toon",
+   "shade": [
+    0.6724,
+    0.4233,
+    0.2462
+   ],
+   "lit": [
+    0.8469,
+    0.6308,
+    0.3916
+   ],
+   "hair": true,
+   "ring_width": 0.05,
+   "shade_lift": 0.18
+  },
+  "MAT_Hair_Inner": {
+   "type": "toon",
+   "shade": [
+    0.4735,
+    0.2961,
+    0.1714
+   ],
+   "lit": [
+    0.6724,
+    0.4233,
+    0.2462
+   ],
+   "hair": true,
+   "shade_lift": 0.18
+  },
+  "OUT_Hair": {
+   "type": "outline",
+   "color": [
+    0.1714,
+    0.0762,
+    0.0273
+   ],
+   "screen_px": 1.4,
+   "shell": 0.0
+  },
+  "MAT_Skin.003": {
+   "type": "toon",
+   "shade": [
+    0.8388,
+    0.5711,
+    0.4125
+   ],
+   "lit": [
+    0.9301,
+    0.7758,
+    0.5972
+   ],
+   "shade_lift": 0.18
+  },
+  "OUT_Skin.003": {
+   "type": "outline",
+   "color": [
+    0.1878,
+    0.0742,
+    0.0452
+   ],
+   "screen_px": 2.0,
+   "shell": 0.0
+  },
+  "MAT_Skin": {
+   "type": "toon",
+   "shade": [
+    0.8388,
+    0.5711,
+    0.4125
+   ],
+   "lit": [
+    0.9301,
+    0.7758,
+    0.5972
+   ],
+   "shade_lift": 0.18
+  },
+  "OUT_Skin": {
+   "type": "outline",
+   "color": [
+    0.1878,
+    0.0742,
+    0.0452
+   ],
+   "screen_px": 2.0,
+   "shell": 0.0
+  },
+  "MAT_Skirt": {
+   "type": "toon",
+   "shade": [
+    0.0176,
+    0.0194,
+    0.0232
+   ],
+   "lit": [
+    0.0369,
+    0.0395,
+    0.0331
+   ],
+   "texture": "textures/tex_skirt_pleats_ao.png",
+   "shade_lift": 0.18
+  },
+  "MAT_Skirt_Inner": {
+   "type": "toon",
+   "shade": [
+    0.0123,
+    0.0137,
+    0.016
+   ],
+   "lit": [
+    0.0176,
+    0.0194,
+    0.0232
+   ],
+   "shade_lift": 0.18
+  },
+  "MAT_Shorts": {
+   "type": "toon",
+   "shade": [
+    0.0123,
+    0.0137,
+    0.016
+   ],
+   "lit": [
+    0.0176,
+    0.0194,
+    0.0232
+   ],
+   "shade_lift": 0.18
+  },
+  "OUT_Dark": {
+   "type": "outline",
+   "color": [
+    0.0123,
+    0.0103,
+    0.0097
+   ],
+   "screen_px": 2.0,
+   "shell": 0.0
+  },
+  "MAT_Shoe_Leather": {
+   "type": "toon",
+   "shade": [
+    0.0782,
+    0.0844,
+    0.0742
+   ],
+   "lit": [
+    0.1878,
+    0.1981,
+    0.1812
+   ],
+   "texture": "textures/tex_shoes_leather_ao.png",
+   "shade_lift": 0.18
+  },
+  "MAT_Shoe_Sole": {
+   "type": "toon",
+   "shade": [
+    0.0123,
+    0.0123,
+    0.0116
+   ],
+   "lit": [
+    0.0212,
+    0.0212,
+    0.0194
+   ],
+   "texture": "textures/tex_shoes_sole_ao.png",
+   "shade_lift": 0.18
+  },
+  "MAT_Shoe_Welt": {
+   "type": "toon",
+   "shade": [
+    0.0123,
+    0.0123,
+    0.0116
+   ],
+   "lit": [
+    0.0212,
+    0.0212,
+    0.0194
+   ],
+   "shade_lift": 0.18
+  },
+  "OUT_Shoes": {
+   "type": "outline",
+   "color": [
+    0.0123,
+    0.0103,
+    0.0097
+   ],
+   "screen_px": 2.0,
+   "shell": 0.0
+  },
+  "MAT_Socks_Charcoal": {
+   "type": "toon",
+   "shade": [
+    0.0222,
+    0.0232,
+    0.0203
+   ],
+   "lit": [
+    0.0395,
+    0.0409,
+    0.0331
+   ],
+   "texture": "textures/tex_socks_rib_ao.png",
+   "shade_lift": 0.18
+  },
+  "OUT_Socks": {
+   "type": "outline",
+   "color": [
+    0.0123,
+    0.0103,
+    0.0097
+   ],
+   "screen_px": 2.0,
+   "shell": 0.0
+  },
+  "MAT_Blouse": {
+   "type": "toon",
+   "shade": [
+    0.7379,
+    0.6584,
+    0.5647
+   ],
+   "lit": [
+    0.9131,
+    0.8632,
+    0.7835
+   ],
+   "texture": "textures/tex_blouse_ao.png",
+   "shade_lift": 0.18
+  },
+  "MAT_Blouse_Inner": {
+   "type": "toon",
+   "shade": [
+    0.5906,
+    0.5271,
+    0.4508
+   ],
+   "lit": [
+    0.7379,
+    0.6584,
+    0.5647
+   ],
+   "shade_lift": 0.18
+  },
+  "MAT_Button": {
+   "type": "toon",
+   "shade": [
+    0.3372,
+    0.3813,
+    0.4508
+   ],
+   "lit": [
+    0.7157,
+    0.7454,
+    0.7913
+   ],
+   "shade_lift": 0.18
+  },
+  "OUT_Blouse": {
+   "type": "outline",
+   "color": [
+    0.147,
+    0.1022,
+    0.0742
+   ],
+   "screen_px": 2.0,
+   "shell": 0.0
+  },
+  "MAT_Cardigan": {
+   "type": "toon",
+   "shade": [
+    0.4793,
+    0.1195,
+    0.0497
+   ],
+   "lit": [
+    0.6584,
+    0.1946,
+    0.0887
+   ],
+   "texture": "textures/tex_cardigan_ao.png",
+   "shade_lift": 0.18
+  },
+  "MAT_Cardigan_Rib": {
+   "type": "toon",
+   "shade": [
+    0.4564,
+    0.1119,
+    0.0452
+   ],
+   "lit": [
+    0.6376,
+    0.1812,
+    0.0823
+   ],
+   "texture": "textures/tex_cardigan_ao.png",
+   "shade_lift": 0.18
+  },
+  "MAT_Cardigan_Inner": {
+   "type": "toon",
+   "shade": [
+    0.2423,
+    0.0578,
+    0.0232
+   ],
+   "lit": [
+    0.402,
+    0.0953,
+    0.0382
+   ],
+   "shade_lift": 0.18
+  },
+  "MAT_Cardigan_Btn": {
+   "type": "toon",
+   "shade": [
+    0.0423,
+    0.016,
+    0.0086
+   ],
+   "lit": [
+    0.107,
+    0.0423,
+    0.0212
+   ],
+   "shade_lift": 0.18
+  },
+  "OUT_Cardigan": {
+   "type": "outline",
+   "color": [
+    0.1413,
+    0.0319,
+    0.0137
+   ],
+   "screen_px": 2.0,
+   "shell": 0.0
+  }
+ }
+}
