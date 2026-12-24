@@ -1,12 +1,14 @@
 # w_movement_lab
 
+[![check](https://github.com/wxsonz/w_movement_lab/actions/workflows/check.yml/badge.svg)](https://github.com/wxsonz/w_movement_lab/actions/workflows/check.yml)
+
 Anime characters that run, jump and climb by code alone, no animation clips.
 
-![Claude v2 on the Sky Course](docs/sky_course.jpg)
+![Running, rolling, jumping, dashing, sliding and turning back, every pose worked out by code](docs/moves.webp)
 
 This is an older version of my work, and the base my next project grows from.
 
-![Live data and the numbers of her movement](docs/live_data.jpg)
+![Claude v2 on the Sky Course](docs/sky_course.jpg)
 
 ## Play
 Open the folder in [Godot 4.8](https://godotengine.org) and press F5.
@@ -29,13 +31,21 @@ Open the folder in [Godot 4.8](https://godotengine.org) and press F5.
 
 A gamepad works too.
 
-## Where things are
-- `scripts/runner.gd`: where she goes. `scripts/body.gd`: how her body moves. `scripts/springs.gd`: what swings: `hair.gd` and `skirt.gd`.
-- `scripts/steer.gd`: how her speed and facing follow the keys. `scripts/blend.gd`: from one move into the next.
-- `scripts/moves.gd`: her dash, roll, turn, slide, climb and vaults, a few shapes each. Add a move or change one here.
-- `scripts/ways.gd`: finds the bar, ledge or wall in front of her.
-- `scripts/gaits.gd`: the walk, jog and sprint of each character, tuned by hand.
-- `scripts/moods.gd`, `scripts/people.gd`: add a mood or a character here.
-- `scripts/world/`: the Sky Course.
+## Tune
+Tab opens every number of her movement. A change shows at once and is still there next time.
 
-> Fan-made. Not by, or connected with, Anthropic.
+![Live data and the numbers of her movement](docs/live_data.jpg)
+
+## Test
+```sh
+godot --headless --import
+godot --headless --fixed-fps 60 --script tests/run.gd
+```
+Both characters go through every move by the keys, then through random ones. GitHub does the same on every push.
+
+How it works, and how to add a move, a mood or a character: [docs/GUIDE.md](docs/GUIDE.md).
+
+## Licence
+MIT ([LICENSE](LICENSE)). One small function is by someone else: [docs/CREDITS.md](docs/CREDITS.md).
+
+> Fan-made. Not by, or connected with, Anthropic, whose name Claude and mascot are not mine to give away.
