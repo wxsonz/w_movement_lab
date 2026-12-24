@@ -6,8 +6,6 @@ signal landed(speed: float)
 
 enum State { GROUND, AIR, WALL, CLIMB, SLIDE }
 
-@export var run_speed := 5.0            ## m/s
-@export var sprint_speed := 8.0
 @export var jump_height := 1.7          ## m
 @export var gravity := 22.0             ## m/s²
 @export var grip := 30.0                ## m/s², how fast she takes up speed
@@ -18,8 +16,6 @@ const EARLY_JUMP := 0.12                ## s before landing it is remembered
 const REACH := 2.3                      ## m over her feet: the highest ledge she climbs
 const STEP := 0.45                      ## m: lower than this is no ledge
 const WALL_TIME := 1.4                  ## s on one wall
-const DASH_SPEED := 12.0
-const DASH_TIME := 0.18
 const SLIDE_TIME := 0.7
 
 var state := State.GROUND
@@ -27,6 +23,8 @@ var facing := Vector3.FORWARD
 var wall := Vector3.ZERO                ## the wall she runs on, its normal
 var climb := 0.0                        ## 0..1 through a climb
 var wade := 0.0                         ## m of water she stands in
+var walking := false                    ## Caps Lock: walk instead of jog
+var gaits: Array = []                   ## her walk, jog and sprint (Gaits)
 var body: Body
 var who := 0
 
@@ -62,6 +60,7 @@ func _ready() -> void:
 ## Changes who she is.
 func be(i: int) -> void:
 	who = posmod(i, People.ALL.size())
+	gaits = Gaits.of(People.ALL[who].gaits)
 	body.wear(People.ALL[who])
 
 
@@ -77,8 +76,10 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed(&"jump"):
 		_asked = 0.0
 	elif e.is_action_pressed(&"dash") and _dash_ready and state in [State.GROUND, State.AIR]:
-		_dash = DASH_TIME
+		_dash = People.ALL[who].dash[1]
 		_dash_ready = false
+	elif e.is_action_pressed(&"walk"):
+		walking = not walking
 	elif e.is_action_pressed(&"start_again"):
 		back_to_start()
 	elif e.is_action_pressed(&"change_who"):
@@ -127,7 +128,8 @@ func _want() -> Vector3:
 
 func _run(dt: float, want: Vector3) -> void:
 	var flat := Vector3(velocity.x, 0.0, velocity.z)
-	var pace: float = (sprint_speed if Input.is_action_pressed(&"sprint") else run_speed) * body.mood.pace * clampf(1.0 - wade * 0.8, 0.45, 1.0)
+	var gait := 2 if Input.is_action_pressed(&"sprint") else (0 if walking else 1)
+	var pace: float = gaits[gait].speed * body.mood.pace * clampf(1.3 - wade * 0.8, 0.45, 1.0)
 	if state == State.SLIDE:
 		flat = flat.move_toward(facing * 2.0, 5.0 * dt)
 		if _time > SLIDE_TIME and not test_move(global_transform, Vector3.UP * 0.8):
@@ -135,18 +137,19 @@ func _run(dt: float, want: Vector3) -> void:
 			_be(State.GROUND)
 	else:
 		flat = flat.move_toward(want * pace, (grip if is_on_floor() else air_grip) * dt)
-		if is_on_floor() and flat.length() > 3.0 and Input.is_action_just_pressed(&"slide"):
+		if is_on_floor() and flat.length() > (gaits[1].speed as float) * 0.6 and Input.is_action_just_pressed(&"slide"):
 			_stand(0.7)
 			_be(State.SLIDE)
-			flat = flat.normalized() * maxf(flat.length(), sprint_speed)
+			flat = flat.normalized() * maxf(flat.length(), (gaits[2].speed as float))
 	if _dash > 0.0:
 		_dash -= dt
-		flat = (want.normalized() if want.length() > 0.2 else facing) * DASH_SPEED
+		flat = (want.normalized() if want.length() > 0.2 else facing) * (People.ALL[who].dash[0] as float)
 		velocity.y = 0.0
 		if _dash <= 0.0:
-			flat = flat.normalized() * sprint_speed
+			flat = flat.normalized() * (gaits[2].speed as float)
 	if flat.length() > 0.4:
-		facing = facing.slerp(flat.normalized(), 1.0 - exp(-14.0 * dt)).normalized() if facing.dot(flat.normalized()) > -0.98 else flat.normalized()
+		var turn := lerp_angle(atan2(facing.x, facing.z), atan2(flat.x, flat.z), 1.0 - exp(-14.0 * dt))
+		facing = Vector3(sin(turn), 0.0, cos(turn))
 	velocity = Vector3(flat.x, velocity.y - gravity * dt * (0.0 if _dash > 0.0 else 1.0), flat.z)
 	if _asked < EARLY_JUMP and _off_floor < LATE_JUMP:
 		if is_on_floor() and _find_ledge(facing):
@@ -169,7 +172,7 @@ func _look_for_walls(want: Vector3) -> void:
 	var ahead := want.normalized() if want.length() > 0.2 else Vector3.ZERO
 	if ahead != Vector3.ZERO and velocity.y < 4.0 and _find_ledge(ahead):
 		return
-	if flat.length() < 3.0 or _ray(global_position + Vector3.UP * 0.1, Vector3.DOWN * 0.7):
+	if flat.length() < (gaits[1].speed as float) * 0.6 or _ray(global_position + Vector3.UP * 0.1, Vector3.DOWN * 0.7):
 		return
 	var side := flat.normalized().cross(Vector3.UP)
 	for s: float in [-1.0, 1.0]:
@@ -191,11 +194,11 @@ func _on_wall(dt: float, want: Vector3) -> void:
 		_be(State.AIR)
 		return
 	wall = Vector3(hit.normal.x, 0.0, hit.normal.z).normalized()
-	var pace := maxf(Vector2(velocity.x, velocity.z).length(), run_speed)
+	var pace := maxf(Vector2(velocity.x, velocity.z).length(), (gaits[1].speed as float))
 	facing = along
-	velocity = along * move_toward(pace, sprint_speed, 6.0 * dt) - wall * 1.5 + Vector3.UP * (velocity.y - gravity * 0.22 * dt)
+	velocity = along * move_toward(pace, (gaits[2].speed as float), 6.0 * dt) - wall * 1.5 + Vector3.UP * (velocity.y - gravity * 0.22 * dt)
 	if _asked < EARLY_JUMP:
-		velocity = along * sprint_speed * 0.8 + wall * 5.0
+		velocity = along * (gaits[2].speed as float) * 0.8 + wall * 5.0
 		_jump()
 
 
@@ -228,7 +231,7 @@ func _climb(dt: float) -> void:
 	var over := smoothstep(0.55, 1.0, climb)
 	global_position = Vector3(lerpf(_from.x, _to.x, over), lerpf(_from.y, _to.y, up), lerpf(_from.z, _to.z, over))
 	if climb >= 1.0:
-		velocity = facing * run_speed * 0.7
+		velocity = facing * (gaits[1].speed as float) * 0.7
 		_be(State.GROUND)
 
 

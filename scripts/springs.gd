@@ -31,6 +31,10 @@ func take(sk: Skeleton3D) -> void:
 				"out": Vector3(flat.x, 0.0, flat.z).normalized(), "pose": Transform3D.IDENTITY})
 
 
+func count() -> int:
+	return _links.size()
+
+
 func tick(dt: float, thighs: Array[Vector3]) -> void:
 	dt = minf(dt, 0.033)
 	var world := _sk.get_global_transform_interpolated()
