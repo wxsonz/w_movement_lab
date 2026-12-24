@@ -6,7 +6,11 @@ Anime characters that run, jump and climb by code alone, no animation clips.
 
 ![Running, rolling, jumping, dashing, sliding and turning back, every pose worked out by code](docs/moves.webp)
 
-This is an older version of my work, and the base my next project grows from.
+This is an older version of my work, and the base my next project grows from. This is where it is going:
+
+![My next game: she runs, jumps, turns, rolls and slides under the moon, still without a single clip](docs/next.webp)
+
+That one is still being made and is not in this repository.
 
 ![Claude v2 on the Sky Course](docs/sky_course.jpg)
 
@@ -46,6 +50,6 @@ Both characters go through every move by the keys, then through random ones. Git
 How it works, and how to add a move, a mood or a character: [docs/GUIDE.md](docs/GUIDE.md).
 
 ## Licence
-MIT ([LICENSE](LICENSE)). One small function is by someone else: [docs/CREDITS.md](docs/CREDITS.md).
+MIT ([LICENSE](LICENSE)), except the film of my next game, `docs/next.webp`: all rights reserved. One small function is by someone else: [docs/CREDITS.md](docs/CREDITS.md).
 
 > Fan-made. Not by, or connected with, Anthropic, whose name Claude and mascot are not mine to give away.
