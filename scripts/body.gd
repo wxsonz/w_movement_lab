@@ -55,7 +55,6 @@ var _tilt := 0.0
 var _squash := 0.0
 var _squash_v := 0.0
 var _speed := 0.0
-var _thighs: Array[Vector3] = [Vector3.DOWN, Vector3.DOWN]
 var _ground := [0.0, 0.0]
 
 
@@ -84,7 +83,7 @@ func wear(who: Dictionary) -> void:
 	_leg = _at("LeftUpperLeg").y - _at("LeftFoot").y
 	_toe = _at("LeftToes").z - _at("LeftFoot").z if sk.find_bone("LeftToes") >= 0 else 0.18 * _leg
 	_g = Gaits.at(_runner.gaits, 0.0)
-	_springs.take(sk)
+	_springs.take(sk, who)
 	_blend.take(sk)
 	_face.take(model)
 
@@ -102,7 +101,7 @@ func _process(dt: float) -> void:
 	_state = kind
 	_place()
 	_hands()
-	_springs.tick(dt, _thighs)
+	_springs.tick(_runner.get_global_transform_interpolated().origin + _runner.lag(), _runner.velocity, dt)
 	_face.tick(dt)
 	_tell()
 
@@ -343,7 +342,6 @@ func _leg_to(i: int, at: Vector3, across: Vector3, pitch: float) -> void:
 	var bend := acos(clampf((a * a + d * d - b * b) / (2.0 * a * d), -1.0, 1.0))
 	var thigh := to.rotated(across, -bend)
 	var shin := (from + to * d - from - thigh * a).normalized()
-	_thighs[i] = thigh
 	_point(hip, knee, thigh, across)
 	_point(knee, foot, shin, across)
 	var flat := Basis(AHEAD, _roll) * Basis(Vector3.RIGHT, pitch)

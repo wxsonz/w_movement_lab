@@ -30,7 +30,7 @@ Open the folder in [Godot 4.8](https://godotengine.org) and press F5.
 A gamepad works too.
 
 ## Where things are
-- `scripts/runner.gd`: where she goes. `scripts/body.gd`: how her body moves. `scripts/springs.gd`: hair and skirt.
+- `scripts/runner.gd`: where she goes. `scripts/body.gd`: how her body moves. `scripts/springs.gd`: what swings: `hair.gd` and `skirt.gd`.
 - `scripts/steer.gd`: how her speed and facing follow the keys. `scripts/blend.gd`: from one move into the next.
 - `scripts/moves.gd`: her dash, roll, turn, slide, climb and vaults, a few shapes each. Add a move or change one here.
 - `scripts/ways.gd`: finds the bar, ledge or wall in front of her.
