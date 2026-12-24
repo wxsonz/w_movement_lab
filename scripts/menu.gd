@@ -30,11 +30,21 @@ var _mood: OptionButton
 var _rows: VBoxContainer
 var _gait := 1
 var _shown := -1
+var _tuned := Tuned.new()
+var _unsaved := false
 
 
 func _ready() -> void:
 	_her = get_node(runner_path)
 	_cam = get_node(camera_path)
+	for k: String in _tuned.world:
+		if WORLD.has(StringName(k)):
+			_her.set(k, clampf(_tuned.world[k], WORLD[StringName(k)][2], WORLD[StringName(k)][3]))
+	var wait := Timer.new()
+	wait.timeout.connect(_save)
+	wait.autostart = true
+	add_child(wait)
+	tree_exiting.connect(_save)
 	var hint := Label.new()
 	hint.text = HINT
 	hint.modulate.a = 0.6
@@ -65,6 +75,7 @@ func _process(_dt: float) -> void:
 	if _shown != _her.who:
 		_shown = _her.who
 		_who.selected = _her.who
+		_her.gaits = _tuned.gaits_of(_hers())
 		_fill()
 
 
@@ -78,6 +89,17 @@ func _unhandled_input(e: InputEvent) -> void:
 		_bones.visible = not _bones.visible
 	elif e is InputEventKey and e.pressed and not e.echo and e.physical_keycode >= KEY_0 and e.physical_keycode <= KEY_5:
 		_feel(e.physical_keycode - KEY_0)
+
+
+## Once a second at most, and as the game closes.
+func _save() -> void:
+	if _unsaved:
+		_unsaved = false
+		_tuned.save()
+
+
+func _hers() -> String:
+	return People.ALL[_her.who].gaits
 
 
 func _feel(i: int) -> void:
@@ -99,7 +121,10 @@ func _play() -> Control:
 	_row(list, "Mood", _mood)
 	_slider(list, ["Camera distance", "m", 1.6, 9.0], _cam.away, func(v: float) -> void: _cam.away = v)
 	for k: StringName in WORLD:
-		_slider(list, WORLD[k], _her.get(k), func(v: float) -> void: _her.set(k, v))
+		_slider(list, WORLD[k], _her.get(k), func(v: float) -> void:
+			_her.set(k, v)
+			_tuned.world[k] = v
+			_unsaved = true)
 	_button(list, "Live data (F3)", func() -> void: _side.visible = not _side.visible)
 	_button(list, "Bones (F4)", func() -> void: _bones.visible = not _bones.visible)
 	_button(list, "Start again (R)", _her.back_to_start)
@@ -128,19 +153,32 @@ func _movement() -> Control:
 	var below := HBoxContainer.new()
 	list.add_child(below)
 	_button(below, "Back to hers", func() -> void:
-		_her.gaits = Gaits.of(People.ALL[_her.who].gaits)
+		_tuned.forget(_hers())
+		_her.gaits = Gaits.of(_hers())
 		_fill())
-	_button(below, "Copy all numbers", func() -> void: DisplayServer.clipboard_set(JSON.stringify(_her.gaits, "\t")))
+	_button(below, "Copy all numbers", func() -> void: DisplayServer.clipboard_set(_all_numbers()))
 	return list
+
+
+## Everything she moves with now, changed or not.
+func _all_numbers() -> String:
+	var world := {}
+	for k: StringName in WORLD:
+		world[k] = _her.get(k)
+	return JSON.stringify({"character": _hers(), "world": world, "gaits": _her.gaits}, "\t")
 
 
 ## The sliders of the gait that is picked.
 func _fill() -> void:
 	for c in _rows.get_children():
 		c.queue_free()
-	var row: Dictionary = _her.gaits[_gait]
+	var gait := _gait
+	var row: Dictionary = _her.gaits[gait]
 	for k: String in Gaits.KNOBS:
-		_slider(_rows, Gaits.KNOBS[k], row[k], func(v: float) -> void: row[k] = v)
+		_slider(_rows, Gaits.KNOBS[k], row[k], func(v: float) -> void:
+			row[k] = v
+			_tuned.set_gait(_hers(), gait, k, v)
+			_unsaved = true)
 
 
 func _keys() -> Control:

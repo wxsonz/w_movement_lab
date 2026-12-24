@@ -32,8 +32,8 @@ const TUNED := {
 	"claude_v2": [
 		{"speed": 1.0, "steps": 107.0, "ground": 0.6, "ahead": 0.42, "trail": 0.0, "front": 0.0, "lift": 0.05, "drop": 0.0, "toe": 32.0, "lean": -3.5, "head": 0.5,
 			"crouch": 0.03, "bob": 0.03, "twist": 6.0, "chest": 2.8, "arm_center": -4.0, "arm_swing": 8.0, "arm_out": 14.0, "elbow": 20.0, "pump": 1.0},
-		{"speed": 4.0, "steps": 198.0, "ground": 0.27, "ahead": 0.3, "trail": 0.45, "front": 0.0, "lift": 0.42, "drop": 0.7, "toe": 104.0, "lean": 7.2, "head": 5.7,
-			"crouch": 0.08, "bob": -0.075, "twist": 6.0, "chest": 6.0, "arm_center": -2.0, "arm_swing": 16.0, "arm_out": 12.0, "elbow": 65.0, "pump": 16.0},
+		{"speed": 4.0, "steps": 198.0, "ground": 0.27, "ahead": 0.3, "trail": 0.08, "front": 0.25, "lift": 0.48, "drop": 0.7, "toe": 104.0, "lean": 4.0, "head": 5.7,
+			"crouch": 0.08, "bob": -0.075, "twist": 6.0, "chest": 6.0, "arm_center": 0.0, "arm_swing": 18.5, "arm_out": 12.0, "elbow": 73.0, "pump": 8.5},
 		{"speed": 8.0, "steps": 235.0, "ground": 0.19, "ahead": 0.47, "trail": 0.4, "front": 0.1, "lift": 0.75, "drop": 0.6, "toe": 149.0, "lean": 22.4, "head": 11.3,
 			"crouch": 0.17, "bob": -0.06, "twist": 6.0, "chest": 2.9, "arm_center": -3.0, "arm_swing": 58.0, "arm_out": 10.0, "elbow": 33.0, "pump": 73.0},
 	],
