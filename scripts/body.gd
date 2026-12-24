@@ -17,6 +17,8 @@ var sk: Skeleton3D
 
 var _runner: Runner
 var _springs := Springs.new()
+var _blend := Blend.new()
+var _state := -1
 var _face := Face.new()
 var _rest: Array[Transform3D] = []
 var _in_model := Transform3D.IDENTITY    # her skeleton within the model
@@ -47,6 +49,7 @@ var _lift := 0.0                         # m
 var _low := 0.0                          # 1: her lowest part lies on the ground
 var _hold := [0.0, 0.0]
 var _wall := [0.0, 0.0]                  # a hand on the wall she runs on
+var _look := Vector2.ZERO                # rad her head is turned: to her left, down
 var _roll := 0.0
 var _tilt := 0.0
 var _squash := 0.0
@@ -82,6 +85,7 @@ func wear(who: Dictionary) -> void:
 	_toe = _at("LeftToes").z - _at("LeftFoot").z if sk.find_bone("LeftToes") >= 0 else 0.18 * _leg
 	_g = Gaits.at(_runner.gaits, 0.0)
 	_springs.take(sk)
+	_blend.take(sk)
 	_face.take(model)
 
 
@@ -93,6 +97,9 @@ func _process(dt: float) -> void:
 	_trunk()
 	_legs(dt)
 	_arms()
+	var kind := _runner.state * 100 + Moves.ALL.keys().find(_runner.move)
+	_blend.tick(sk, kind != _state, dt)
+	_state = kind
 	_place()
 	_hands()
 	_springs.tick(dt, _thighs)
@@ -128,7 +135,7 @@ func _read(dt: float) -> void:
 	_speed = lerpf(_speed, flat.length(), 1.0 - exp(-12.0 * dt))
 	var turn := Basis(Vector3.UP, atan2(_runner.facing.x, _runner.facing.z))
 	var before := _turn_to
-	_turn_to = before.slerp(turn, 1.0 - exp(-16.0 * dt)).orthonormalized()
+	_turn_to = before.slerp(turn, 1.0 - exp(-40.0 * dt)).orthonormalized()
 	var turned := before.z.signed_angle_to(_turn_to.z, Vector3.UP) / dt
 	var on_wall := _runner.state == Runner.State.WALL
 	var flying := _runner.state == Runner.State.AIR
@@ -155,7 +162,24 @@ func _read(dt: float) -> void:
 	_tilt = _ease(_tilt, deg_to_rad(_g.lean) * _go, 9.0, dt)
 	_squash_v += (-_squash * 190.0 - _squash_v * 19.0) * dt
 	_squash = clampf(_squash + _squash_v * dt, -0.3, 0.12)
+	_read_look(dt)
 	_read_move(dt)
+
+
+## Her head turns before she does, and looks where the player looks.
+func _read_look(dt: float) -> void:
+	var to := Vector2.ZERO
+	if _runner.state in [Runner.State.GROUND, Runner.State.AIR]:
+		if _runner.wants.length() > 0.1:
+			to.x = clampf(_turn_to.z.signed_angle_to(_runner.wants.normalized(), Vector3.UP) * 0.4, -0.6, 0.6)
+		var cam := get_viewport().get_camera_3d()
+		if cam:
+			var see := -cam.global_basis.z
+			var side := _turn_to.z.signed_angle_to(Vector3(see.x, 0.0, see.z), Vector3.UP)
+			var much := 1.0 - smoothstep(1.4, 2.4, absf(side))
+			to += Vector2(clampf(side * 0.5, -0.7, 0.7), -asin(clampf(see.y, -1.0, 1.0)) * 0.3) * much
+	to.x = clampf(to.x, -0.9, 0.9)
+	_look = _look.lerp(to, 1.0 - exp(-9.0 * dt))
 
 
 ## The move Runner is in, eased into her and out of her again.
@@ -205,7 +229,7 @@ func _trunk() -> void:
 	var hunch := deg_to_rad(mood.hunch)
 	var spine := base * Basis(Vector3.UP, twist * 0.2) * Basis(Vector3.RIGHT, pitch + hunch * 0.5)
 	_chest = base * Basis(Vector3.UP, -back) * Basis(AHEAD, -sway * 0.6) * Basis(Vector3.RIGHT, pitch + hunch + sin(_clock * 1.9) * 0.012)
-	var nod := Basis(AHEAD, _roll * 0.35) * Basis(Vector3.RIGHT, (pitch - _tilt) * 0.25 + deg_to_rad(_g.head) * _go + deg_to_rad(mood.head) + sin(2.0 * turn) * 0.02 * _go)
+	var nod := Basis(AHEAD, _roll * 0.35) * Basis(Vector3.UP, _look.x) * Basis(Vector3.RIGHT, _look.y + (pitch - _tilt) * 0.25 + deg_to_rad(_g.head) * _go + deg_to_rad(mood.head) + sin(2.0 * turn) * 0.02 * _go)
 	var away := -1.0 if _lead == 0 else 1.0
 	var t: Array = _shape.trunk.map(deg_to_rad)
 	var leans := Basis(AHEAD, away * t[3])
@@ -371,6 +395,7 @@ func _place() -> void:
 			if sk.find_bone(bone) >= 0:
 				low = minf(low, (put * sk.get_bone_global_pose(sk.find_bone(bone)).origin).y - PARTS[bone] * (0.5 * _leg + _head[1]) * _scale)
 		at.y -= low * _low
+	at += _runner.lag()
 	model.transform = Transform3D(turn.scaled(Vector3.ONE * _scale), at)
 
 

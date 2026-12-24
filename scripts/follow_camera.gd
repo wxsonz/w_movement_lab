@@ -13,6 +13,9 @@ var _turn := 0.0
 var _tilt := -0.22
 var _at := Vector3.ZERO
 var _arm := 4.2
+var _wide := 0.0                  # ° wider for a moment
+var _dip := Vector2.ZERO          # m lower for a moment, and how fast that changes
+var _roll := 0.0
 
 @onready var _lens: Camera3D = $Camera3D
 
@@ -20,6 +23,9 @@ var _arm := 4.2
 func _ready() -> void:
 	_her = get_node(target_path)
 	_at = _her.global_position
+	_her.jolted.connect(func(wide: float, dip: float) -> void:
+		_wide = minf(_wide + wide, 10.0)
+		_dip.y += dip * 16.0)
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -44,13 +50,14 @@ func _process(dt: float) -> void:
 	var s := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
 	if s.length() > 0.15:
 		_look(s * stick * dt)
-	var her := _her.get_global_transform_interpolated().origin
+	var her := _her.get_global_transform_interpolated().origin + _her.lag()
 	if her.distance_to(_at) > 8.0:
 		_at = her
 	_at.x = lerpf(_at.x, her.x, 1.0 - exp(-18.0 * dt))
 	_at.z = lerpf(_at.z, her.z, 1.0 - exp(-18.0 * dt))
 	_at.y = lerpf(_at.y, her.y, 1.0 - exp(-7.0 * dt))
-	var eye := _at + Vector3.UP * high
+	_jolts(dt)
+	var eye := _at + Vector3.UP * (high - _dip.x)
 	var back := Basis(Vector3.UP, _turn) * Basis(Vector3.RIGHT, _tilt) * Vector3.BACK
 	var ball := SphereShape3D.new()
 	ball.radius = 0.18
@@ -61,5 +68,15 @@ func _process(dt: float) -> void:
 	ask.exclude = [_her.get_rid()]
 	var free := away * get_world_3d().direct_space_state.cast_motion(ask)[0]
 	_arm = free if free < _arm else lerpf(_arm, free, 1.0 - exp(-5.0 * dt))
-	_lens.global_transform = Transform3D(Basis(Vector3.UP, _turn) * Basis(Vector3.RIGHT, _tilt), eye + back * _arm)
-	_lens.fov = lerpf(_lens.fov, 52.0 + clampf(_her.velocity.length() - 5.0, 0.0, 6.0), 1.0 - exp(-4.0 * dt))
+	_lens.global_transform = Transform3D(Basis(Vector3.UP, _turn) * Basis(Vector3.RIGHT, _tilt) * Basis(Vector3.BACK, _roll), eye + back * _arm)
+	_lens.fov = lerpf(_lens.fov, 52.0 + clampf(_her.velocity.length() - 5.0, 0.0, 6.0) + _wide, 1.0 - exp(-9.0 * dt))
+
+
+## A dash widens the view, a landing dips it, a wall run tips it away from the wall.
+func _jolts(dt: float) -> void:
+	_wide *= exp(-7.0 * dt)
+	dt = minf(dt, 0.03)
+	_dip.y += (-_dip.x * 400.0 - _dip.y * 32.0) * dt
+	_dip.x = clampf(_dip.x + _dip.y * dt, -0.05, 0.3)
+	var side := signf(_lens.global_basis.x.dot(_her.wall)) if _her.state == Runner.State.WALL else 0.0
+	_roll = lerpf(_roll, -0.12 * side, 1.0 - exp(-9.0 * dt))

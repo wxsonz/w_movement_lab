@@ -53,11 +53,24 @@ static func ledge(her: CollisionObject3D, ahead: Vector3) -> Dictionary:
 	return {"way": ahead, "edge": Vector3(front.position.x, top.position.y, front.position.z), "top": top.position}
 
 
+## A wall in front of her, taller than she can climb: what the ray met, or nothing.
+static func tall_wall(her: CollisionObject3D, ahead: Vector3, last: Vector3) -> Dictionary:
+	var hit := ray(her, her.global_position + Vector3.UP, ahead * 0.85)
+	if not hit or not _runs_on(hit, last) or hit.normal.dot(ahead) > -0.6 or not ray(her, her.global_position + Vector3.UP * REACH, ahead * 0.95):
+		return {}
+	return hit
+
+
+## Upright, not the one she was on last, and not the side of an island.
+static func _runs_on(hit: Dictionary, last: Vector3) -> bool:
+	return absf(hit.normal.y) < 0.3 and hit.normal.dot(last) < 0.8 and not (hit.collider as Object).has_meta("no_wallrun")
+
+
 ## A wall beside her as she goes this way: what the ray met, or nothing.
 static func wall(her: CollisionObject3D, going: Vector3, last: Vector3) -> Dictionary:
 	var side := going.cross(Vector3.UP)
 	for s: float in [-1.0, 1.0]:
 		var hit := ray(her, her.global_position + Vector3.UP * 0.9, (side * s + going * 0.25) * 0.75)
-		if hit and absf(hit.normal.y) < 0.3 and hit.normal.dot(last) < 0.8:
+		if hit and _runs_on(hit, last):
 			return hit
 	return {}

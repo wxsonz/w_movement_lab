@@ -6,15 +6,15 @@ extends CanvasLayer
 const HINT := "Tab  menu      F3  live data      F4  bones"
 const KEYS := [
 	["W A S D", "run"], ["Mouse, wheel", "look, nearer and farther"], ["Shift", "sprint"], ["Caps Lock", "walk"],
-	["Space", "jump, vault a bar, climb a ledge, off a wall"], ["C", "slide"], ["E or Q", "dash"], ["F, or tap Shift", "roll, also just before she lands"], ["0 to 5", "mood"], ["F2", "change character"],
+	["Space", "jump, vault a bar, climb a ledge, off a wall"], ["C, held", "slide; the keys steer it"], ["E or Q", "dash"], ["F, or tap Shift", "roll, also just before she lands"], ["0 to 5", "mood"], ["F2", "change character"],
 	["R", "start again"], ["Tab", "menu"], ["F3 / F4", "live data / bones"],
 ]
 const WORLD := {
 	&"jump_height": ["Jump height", "m", 0.5, 4.0],
 	&"gravity": ["Gravity", "m/s²", 8.0, 40.0],
-	&"grip": ["Grip", "m/s²", 5.0, 80.0],
+	&"quick": ["Answers the keys", "1/s", 5.0, 40.0],
 	&"brake": ["Brakes", "m/s²", 3.0, 40.0],
-	&"air_grip": ["Grip in the air", "m/s²", 0.0, 40.0],
+	&"air_grip": ["Steering in the air", "m/s²", 0.0, 40.0],
 }
 
 @export var runner_path: NodePath
