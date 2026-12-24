@@ -16,7 +16,10 @@ Open the folder in [Godot 4.8](https://godotengine.org) and press F5.
 | WASD, mouse | run, look |
 | Shift / Caps Lock | sprint / walk |
 | Space | jump; at a ledge she climbs it, along a wall she runs on it, and jumps off it again |
-| C / E | slide / dash |
+| Space at a bar | vaults it: over one hand, both hands, a cartwheel or a handstand, whichever she feels like at that speed |
+| C / E or Q | slide / dash |
+| F, or tap Shift | roll; pressed just before she lands, it takes the fall |
+| let go / turn back | she brakes through her own steps / digs in, turns round low and drives off |
 | 0 to 5 | her mood: herself, happy, sad, angry, confident, sneaky |
 | F2 | Claude v2 or Claude |
 | R | start again |
@@ -27,6 +30,8 @@ A gamepad works too.
 
 ## Where things are
 - `scripts/runner.gd`: where she goes. `scripts/body.gd`: how her body moves. `scripts/springs.gd`: hair and skirt.
+- `scripts/moves.gd`: her dash, roll, turn, slide, climb and vaults, a few shapes each. Add a move or change one here.
+- `scripts/ways.gd`: finds the bar, ledge or wall in front of her.
 - `scripts/gaits.gd`: the walk, jog and sprint of each character, tuned by hand.
 - `scripts/moods.gd`, `scripts/people.gd`: add a mood or a character here.
 - `scripts/world/`: the Sky Course.

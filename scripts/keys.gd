@@ -3,11 +3,11 @@ class_name Keys
 
 const KEYS := {
 	&"forward": [KEY_W, KEY_UP], &"back": [KEY_S, KEY_DOWN], &"left": [KEY_A, KEY_LEFT], &"right": [KEY_D, KEY_RIGHT],
-	&"jump": [KEY_SPACE], &"sprint": [KEY_SHIFT], &"slide": [KEY_C, KEY_CTRL], &"dash": [KEY_E], &"walk": [KEY_CAPSLOCK],
+	&"jump": [KEY_SPACE], &"sprint": [KEY_SHIFT], &"slide": [KEY_C, KEY_CTRL], &"dash": [KEY_E, KEY_Q], &"walk": [KEY_CAPSLOCK], &"roll": [KEY_F],
 	&"change_who": [KEY_F2], &"start_again": [KEY_R], &"menu": [KEY_ESCAPE, KEY_TAB], &"show_data": [KEY_F3], &"show_bones": [KEY_F4],
 }
 const BUTTONS := {
-	&"jump": JOY_BUTTON_A, &"slide": JOY_BUTTON_B, &"dash": JOY_BUTTON_X, &"sprint": JOY_BUTTON_RIGHT_SHOULDER,
+	&"jump": JOY_BUTTON_A, &"slide": JOY_BUTTON_B, &"roll": JOY_BUTTON_X, &"dash": JOY_BUTTON_LEFT_SHOULDER, &"sprint": JOY_BUTTON_RIGHT_SHOULDER,
 	&"change_who": JOY_BUTTON_Y, &"start_again": JOY_BUTTON_BACK, &"menu": JOY_BUTTON_START,
 }
 const STICKS := {

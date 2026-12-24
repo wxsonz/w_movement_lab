@@ -8,7 +8,7 @@ const INK := Color("dcebff")
 const DIM := Color("7f97b8")
 const LEFT := Color("6fe3ff")
 const RIGHT := Color("ff9f8c")
-const STATES := ["on the ground", "in the air", "on a wall", "climbing", "sliding"]
+const STATES := ["on the ground", "in the air", "on a wall", "climbing", "sliding", "dashing", "rolling", "turning round", "vaulting"]
 
 var her: Runner
 var _speeds := PackedFloat32Array()
